@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasifikasi Cuaca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Klasifikasi Cuaca</h1>
+            <p>Sistem cerdas klasifikasi kondisi cuaca berdasarkan gambar keadaan langit.</p>
+        </header>
+
+        <main>
+            <div class="upload-section glass-card">
+                <div class="upload-area" id="drop-zone">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3097/3097412.png" alt="Upload Icon"
+                        class="upload-icon">
+                    <p>Seret gambar ke sini atau klik untuk upload</p>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+                <div class="preview-container" id="preview-container" style="display: none;">
+                    <img id="image-preview" src="" alt="Preview">
+                    <button class="remove-btn" onclick="resetUpload()">❌</button>
+                </div>
+
+                <button id="classify-btn" class="btn-primary" disabled>Klasifikasi Cuaca</button>
+            </div>
+
+            <div class="result-section glass-card" id="result-section" style="display: none;">
+                <h2>Hasil Analisis</h2>
+                <div class="result-content">
+                    <div class="result-item">
+                        <span class="label">Kondisi:</span>
+                        <span class="value" id="result-class">...</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Akurasi:</span>
+                        <span class="value" id="result-confidence">...</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- History section removed as per requirement -->
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
